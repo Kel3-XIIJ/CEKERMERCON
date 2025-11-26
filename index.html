@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjualan Ceker Mercon 🔥</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: #d9534f;
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .product-list {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .product-item img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .product-details {
+            flex-grow: 1;
+        }
+
+        .product-details h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+
+        .product-details .price {
+            font-weight: bold;
+            color: #d9534f;
+            font-size: 1.2rem;
+        }
+
+        .add-to-cart-btn {
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #4cae4c;
+        }
+
+        .sidebar {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .cart-section, .chatbot-section, .recommendation-section, .order-form-section, .team-section, .payment-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+        }
+
+        .cart-section h2, .chatbot-section h2, .recommendation-section h2, .order-form-section h2, .team-section h2, .payment-section h2 {
+            margin-top: 0;
+            border-bottom: 2px solid #d9534f;
+            padding-bottom: 5px;
+        }
+
+        .team-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .team-section li {
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-form-section iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+
+        #chatbot-output {
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 150px;
+            overflow-y: scroll;
+            margin-bottom: 10px;
+        }
+
+        #chatbot-input {
+            width: calc(100% - 70px);
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+
+        #send-btn {
+            padding: 8px 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Ceker Mercon 🔥</h1>
+    <p>Pedasnya Bikin Nagih! Rasakan Sensasi Pedas yang Meledak di Mulut!</p>
+</div>
+
+<div class="container">
+    <div class="main-content">
+        <div class="product-list">
+            <h2>Daftar Menu Kami</h2>
+            <div class="product-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkAdc8d5Jvcich7nbjSRd98QdC-RQoD79icw&s" alt="Ceker Mercon Level 1">
+                <div class="product-details">
+                    <h3>Ceker Mercon Original</h3>
+                    <p>Ceker ayam empuk dengan bumbu mercon pedas original.</p>
+                    <span class="price">Rp 5.000</span>
+                    <button class="add-to-cart-btn" onclick="addToCart('Ceker Mercon Original', 5000)">Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <img src="https://kabarjombang.com/wp-content/uploads/2023/09/ceker-mercon.jpg">
+                <div class="product-details">
+                    <h3>Ceker Mercon Pedas Nampol</h3>
+                    <p>Untuk Anda yang berani pedas! Sensasi pedas super 🔥.</p>
+                    <span class="price">Rp 7.000</span>
+                    <button class="add-to-cart-btn" onclick="addToCart('Ceker Mercon Pedas Nampol', 7000)">Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/6161a110-8b98-4715-8299-2869ea855353_Go-Biz_20210613_091229.jpeg" alt="Ceker Mercon dengan Mie">
+                <div class="product-details">
+                    <h3>Ceker Mercon Keju</h3>
+                    <p>Kombinasi sempurna ceker mercon dengan keju yang lezat.</p>
+                    <span class="price">Rp 8.000</span>
+                    <button class="add-to-cart-btn" onclick="addToCart('Ceker Mercon Keju', 8000)">Tambah ke Keranjang</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recommendation-section">
+            <h2>Rekomendasi untuk Anda</h2>
+            <p><strong>Ceker Mercon Pedas Nampol:</strong> Perpaduan cabai yang sangat pedas. Cobain sensasi baru!</p>
+            <p><strong>Ceker Mercon Keju:</strong> Pedas yang khas di campur dengan perpaduan keju yang lezat.</p>
+        </div>
+
+        <div class="payment-section">
+            <h2>Pembayaran Online</h2>
+            <p>Kami menerima pembayaran melalui **DANA**. Silakan tap link di bawah ini saat checkout atau transfer ke nomor DANA kami.</p>
+            <a href="https://www.dana.id" target="_blank" class="dana-button">Bayar via DANA</a>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="cart-section">
+            <h2>Keranjang Belanja 🛒</h2>
+            <ul id="cart-items">
+                </ul>
+            <p>Total: <span id="cart-total">Rp 0</span></p>
+            <button class="add-to-cart-btn" onclick="checkout()">Lanjut ke Pembayaran</button>
+        </div>
+
+        <div class="chatbot-section">
+            <h2>Chatbot AI 🤖</h2>
+            <div id="chatbot-output">
+                <strong>Bot:</strong> Selamat datang! Ada yang bisa saya bantu?
+            </div>
+            <input type="text" id="chatbot-input" placeholder="Ketik pesan Anda...">
+            <button id="send-btn" onclick="sendMessage()">Kirim</button>
+        </div>
+
+        <div class="order-form-section">
+            <h2>Formulir Pemesanan</h2>
+            <p>Isi formulir di bawah ini untuk memesan. Tim kami akan segera menghubungi Anda melalui WhatsApp.</p>
+            <iframe src="https://forms.gle/d23hSFE49TMGTVws8" width="100%" height="500" frameborder="0" marginheight="0" marginwidth="0">Memuat…</iframe>
+        </div>
+
+        <div class="team-section">
+            <h2>Jadwal Tim & Tanggung Jawab</h2>
+            <ul>
+                <li><strong>Pemasaran Online:</strong> Keisya Syamsiah</li>
+                <li><strong>Keuangan:</strong> Nayla Agist Prastya</li>
+                <li><strong>Penerimaan Pesanan & Pengiriman:</strong> M. Farid Fahrezi</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        renderCart();
+    }
+
+    function renderCart() {
+        cartItemsEl.innerHTML = '';
+        let total = 0;
+        cart.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = `${item.name} - Rp ${item.price.toLocaleString('id-ID')}`;
+            cartItemsEl.appendChild(li);
+            total += item.price;
+        });
+        cartTotalEl.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+    }
+
+    function checkout() {
+        const orderSummary = cart.map(item => `${item.name}`).join(', ');
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        const waMessage = `Halo kak, saya mau pesan: ${orderSummary}. Totalnya Rp ${total.toLocaleString('id-ID')}. Mohon konfirmasi pesanan saya.`;
+        // Ganti nomor WhatsApp di bawah dengan nomor Anda
+        const waNumber = "6289677419270"; // Contoh: 62 adalah kode negara Indonesia, 8123... adalah nomor HP
+        const waUrl = `https://wa.me/qr/FI26OETVGFOH1{waNumber}?text=${encodeURIComponent(waMessage)}`;
+        
+        window.open(waUrl, '_blank');
+        alert("Anda akan diarahkan ke WhatsApp untuk konfirmasi pesanan.");
+    }
+
+    const chatbotInput = document.getElementById('chatbot-input');
+    const chatbotOutput = document.getElementById('chatbot-output');
+
+    function sendMessage() {
+        const userMessage = chatbotInput.value.trim();
+        if (userMessage === '') return;
+
+        // Tambahkan pesan pengguna ke output
+        chatbotOutput.innerHTML += `<p><strong>Anda:</strong> ${userMessage}</p>`;
+        chatbotInput.value = '';
+
+        // Respon sederhana dari chatbot
+        let botResponse = 'Maaf, saya tidak mengerti. Silakan tanyakan tentang menu, harga, atau cara pemesanan.';
+        if (userMessage.toLowerCase().includes('menu')) {
+            botResponse = 'Kami memiliki Ceker Mercon Original, Ceker Mercon Pedas Nampol, dan Ceker Mercon Keju.';
+        } else if (userMessage.toLowerCase().includes('harga')) {
+            botResponse = 'Harga mulai dari Rp 5.000. Cek detailnya di bagian daftar menu ya!';
+        } else if (userMessage.toLowerCase().includes('pesan')) {
+            botResponse = 'Anda bisa memesan dengan mengisi formulir pemesanan di bawah atau tambahkan produk ke keranjang belanja.';
+        }
+
+        // Tambahkan respons bot
+        setTimeout(() => {
+            chatbotOutput.innerHTML += `<p><strong>Bot:</strong> ${botResponse}</p>`;
+            chatbotOutput.scrollTop = chatbotOutput.scrollHeight;
+        }, 1000);
+    }
+
+    chatbotInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+
+</script>
+
+</body>
+</html>
